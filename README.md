@@ -1,26 +1,39 @@
-# Práctica MongoDB: Rastro
+# Práctica MongoDB · Rastro
 
-Entrega de diseño y consultas en MongoDB para una aplicación de segunda mano.
+Diseño del modelo de datos y consultas en MongoDB para una aplicación de segunda mano (Rastro).
 
-## Estructura de archivos
-- `rastro.js`: Script principal con los ejercicios B2 a B7 listos para ejecutarse en `mongosh`.
-- `carga_inicial.js`: Script auxiliar con los datos iniciales de B1.
-- `respuestas.md`: Razonamientos de la Parte A, predicciones/resultados de B4, y respuestas a las cuestiones teóricas.
+## Qué se practica
 
-## Instrucciones de ejecución
+- Decidir qué datos van incrustados y cuáles referenciados (Parte A, en `respuestas.md`).
+- Inserción, consultas y operaciones sobre colecciones con `mongosh` (Parte B).
+- Predecir el resultado de una consulta antes de ejecutarla y contrastarlo.
 
-1. Levantar el servicio de MongoDB (mediante Docker Compose o contenedor de clase):
-   ```bash
-   docker compose up -d
-   ```
+## Estructura
 
-2. Cargar los datos iniciales (B1):
-   ```bash
-   docker exec -i mongodb-practica mongosh -u admin -p admin_dev_123 --authenticationDatabase admin < carga_inicial.js
-   ```
+| Archivo | Contenido |
+|---|---|
+| `rastro.js` | Ejercicios B2 a B7, listos para ejecutarse en `mongosh` |
+| `carga_inicial.js` | Datos iniciales (B1) |
+| `respuestas.md` | Razonamiento de la Parte A, predicciones y resultados de B4, y cuestiones teóricas |
+| `docker-compose.yml` | Servicio de MongoDB para la práctica |
+| `captura_b6_4.png` | Resultado del ejercicio B6.4 |
 
-3. Ejecutar el script de ejercicios:
-   ```bash
-   docker exec -i mongodb-practica mongosh -u admin -p admin_dev_123 --authenticationDatabase admin < rastro.js
-   ```
+## Cómo ejecutarlo
 
+Necesitas Docker.
+
+```bash
+docker compose up -d
+docker exec -i mongodb-practica mongosh -u admin -p admin_dev_123 --authenticationDatabase admin < carga_inicial.js
+docker exec -i mongodb-practica mongosh -u admin -p admin_dev_123 --authenticationDatabase admin < rastro.js
+```
+
+Las credenciales son solo de desarrollo local, para el contenedor de la práctica.
+
+## Stack
+
+MongoDB · mongosh · Docker Compose
+
+## Relacionado
+
+[`api-rastro`](https://github.com/pablofdevv/api-rastro) y [`rastro-web`](https://github.com/pablofdevv/rastro-web) desarrollan el mismo dominio como aplicación completa.
